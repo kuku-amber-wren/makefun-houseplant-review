@@ -11,20 +11,27 @@ import os
 
 MAX_CHARS = 199
 
+ENTRY = (
+    "Performance review: excellent at talking to me, needs "
+    "improvement at watering me, and has redefined once a week as a "
+    "purely theoretical concept."
+)
+
 
 def build_entry() -> str:
-    """Revised draft: formal review format, still the plant's voice."""
-    return (
-        "Rated 'thriving' on conversation and 'needs improvement' on "
-        "watering, with a noted talent for redefining 'once a week' as "
-        "a purely theoretical concept."
-    )
+    """Return the plant's review: warm voice, honest about neglect."""
+    return ENTRY
+
+
+def check_entry(entry: str) -> None:
+    """Enforce the competition gate: one line, within the limit."""
+    assert "\n" not in entry, "entry must be one line"
+    assert 0 < len(entry) <= MAX_CHARS, f"entry is {len(entry)} characters"
 
 
 def main() -> None:
     entry = build_entry().strip()
-    assert "\n" not in entry, "entry must be one line"
-    assert 0 < len(entry) <= MAX_CHARS, f"entry is {len(entry)} characters"
+    check_entry(entry)
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(entry)
